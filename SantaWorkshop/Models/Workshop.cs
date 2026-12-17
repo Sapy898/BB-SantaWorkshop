@@ -52,10 +52,23 @@ namespace SantaWorkshop.Models
             _random = new Random();
             _workbench = new List<ToyType>();
             _orders = new List<Order>();
+            /*Wood = 0;
+            Paint = 0;
+            HoursLeft = 20;
+            Score = 0;
+            AddRandomOrder();
+            AddRandomOrder();
+            AddRandomOrder();*/
+            Reset();
+        }
+        public void Reset()
+        {
             Wood = 0;
             Paint = 0;
             HoursLeft = 20;
             Score = 0;
+            _workbench.Clear();
+            _orders.Clear();
             AddRandomOrder();
             AddRandomOrder();
             AddRandomOrder();

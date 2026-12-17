@@ -62,8 +62,8 @@ namespace SantaWorkshop.ViewModels
         public RelayCommand BuildCarCommand { get; }
         public RelayCommand BuildDollCommand { get; }
         public RelayCommand BuildRobotCommand { get; }
-
-        public RelayCommand LoadSleighCommad { get; }
+        public RelayCommand LoadSleighCommand { get; }
+        public RelayCommand NewGameCommand { get; }
 
         public MainViewModel()
         {
@@ -78,10 +78,16 @@ namespace SantaWorkshop.ViewModels
             BuildCarCommand = new RelayCommand(() => { BuildToy(ToyType.Car); });
             BuildDollCommand = new RelayCommand(() => { BuildToy(ToyType.Doll); });
             BuildRobotCommand = new RelayCommand(() => { BuildToy(ToyType.Robot); });
-
             LoadSleighCommand = new RelayCommand(LoadSleigh);
+            NewGameCommand = new RelayCommand(NewGame);
 
             StatusText = "Welcome to Santa's workshop!";
+            Refresh();
+        }
+        private void NewGame()
+        {
+            _workshop.Reset();
+            StatusText = "New game started.";
             Refresh();
         }
         private void LoadSleigh()
