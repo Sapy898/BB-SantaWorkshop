@@ -60,6 +60,30 @@ namespace SantaWorkshop.Models
             AddRandomOrder();
             AddRandomOrder();
         }
+        public bool Build(ToyType toy)
+        {
+            if (CanBuilt(toy))
+            {
+                Paint -= GetPaintCost(toy);
+                Wood -= GetWoodCost(toy);
+                HoursLeft--;
+                Workbench.Add(toy);
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        public bool CanBuilt(ToyType toy)
+        {
+            if (HoursLeft > 0 && GetPaintCost(toy)<=Paint && GetWoodCost(toy)<=Wood)
+            {
+                return true;
+            }
+            return false;
+        }
 
         public bool GatherWood()
         {
@@ -68,6 +92,16 @@ namespace SantaWorkshop.Models
                 return false;
             }
             Wood += 2;
+            HoursLeft -= 1;
+            return true;
+        }
+        public bool MixPaint()
+        {
+            if (HoursLeft == 0)
+            {
+                return false;
+            }
+            Paint += 1;
             HoursLeft -= 1;
             return true;
         }
